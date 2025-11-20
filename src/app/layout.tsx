@@ -16,9 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Agentic Coding Boilerplate",
+  title: "PoshAI - Image to Plushie",
   description:
-    "Complete agentic coding boilerplate with authentication, database, AI integration, and modern tooling - perfect for building AI-powered applications and autonomous agents by Leon van Zyl",
+    "Transform your photos into custom plushie designs with AI. Upload your image and watch as our AI converts it into a cute, personalized plushie design.",
+  keywords: ["AI", "plushie", "image transformation", "custom design", "photo to plushie", "AI generator"],
+  authors: [{ name: "PoshAI Team" }],
 };
 
 export default function RootLayout({

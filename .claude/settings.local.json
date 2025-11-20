@@ -14,7 +14,11 @@
       "Bash(node:*)",
       "Bash(npm --version:*)",
       "Bash(pnpm install:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(npm run db:generate:*)",
+      "Bash(pnpm run:*)",
+      "Bash(npx shadcn@latest add:*)",
+      "mcp__shadcn__get_add_command_for_items"
     ],
     "additionalDirectories": [
       "C:\\c\\Projects\\nextjs-better-auth-postgresql-starter-kit"
