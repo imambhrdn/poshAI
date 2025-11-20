@@ -61,7 +61,7 @@ export function PrivacyPolicyContent() {
               <Eye className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
               <div>
                 <h3 className="font-semibold">Transparency</h3>
-                <p className="text-sm text-muted-foreground">We're clear about what data we collect and why</p>
+                <p className="text-sm text-muted-foreground">We&apos;re clear about what data we collect and why</p>
               </div>
             </div>
             <div className="flex items-start space-x-3">
@@ -240,7 +240,7 @@ export function PrivacyPolicyContent() {
         </section>
 
         <section>
-          <h2>8. Children's Privacy</h2>
+          <h2>8. Children&apos;s Privacy</h2>
 
           <div className="bg-red-50 border border-red-200 rounded-lg p-4">
             <p className="text-red-800">
@@ -257,7 +257,7 @@ export function PrivacyPolicyContent() {
           <p>We may update this privacy policy from time to time. We will:</p>
           <ul>
             <li>Notify you of significant changes via email</li>
-            <li>Update the "Last updated" date</li>
+            <li>Update the &quot;Last updated&quot; date</li>
             <li>Post a notice on our website</li>
             <li>Provide a summary of key changes</li>
           </ul>

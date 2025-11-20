@@ -2,32 +2,33 @@
 
 ## 📋 Project Overview
 
-**PoshAI** is a SaaS application that allows users to upload photos of themselves, friends, family, or pets and convert them into plushie characters using AI technology. This document outlines the functional and non-functional requirements for the UI-only implementation phase.
+**PoshAI** is a SaaS application that allows users to upload photos of themselves, friends, family, or pets and convert them into plushie characters using AI technology. This document outlines the functional and non-functional requirements for the UI-only implementation phase with a focus on clean, minimal design and professional studio-style interface.
 
 ## 🎯 Business Requirements
 
 ### Primary Goals
-1. Create an engaging landing page that showcases the AI conversion capability
-2. Provide an intuitive interface for users to upload and convert images
-3. Offer a personal gallery for users to manage their generated plushies
-4. Establish trust through proper documentation and legal pages
+1. Create a beautiful, minimal landing page with impressive before/after showcases
+2. Provide an intuitive studio-style interface for users to upload and convert images
+3. Offer a personal gallery within the studio workspace for seamless workflow
+4. Establish trust through clean documentation and professional legal pages
+5. Focus on user experience over feature complexity
 
 ### Target Audience
-- Individuals wanting to create custom plushie versions of photos
-- Families looking for unique gifts and keepsakes
-- Pet owners wanting plushie versions of their pets
-- Social media users looking for unique content
+- Individuals wanting clean, professional plushie conversions
+- Design-conscious users appreciating minimal aesthetics
+- Professionals looking for high-quality AI-powered tools
+- Users who value efficiency and clean interfaces
 
 ## 🔧 Functional Requirements
 
 ### FR1: Landing Page
-- **FR1.1**: Hero section with compelling headline about AI photo-to-plushie conversion
-- **FR1.2**: Interactive upload demo component (UI-only, no backend processing)
-- **FR1.3**: Before/after showcase grid with example conversions
-- **FR1.4**: Features and benefits section
-- **FR1.5**: Call-to-action buttons for user sign-up
-- **FR1.6**: Trust indicators (security, privacy badges)
-- **FR1.7**: Responsive design for mobile, tablet, and desktop
+- **FR1.1**: Hero section with large before/after interactive slider as centerpiece
+- **FR1.2**: Minimal, clean headline focusing on quality and professional results
+- **FR1.3**: Before/after showcase with 8+ impressive example conversions
+- **FR1.4**: Simple, concise features section highlighting key benefits
+- **FR1.5**: Single, prominent call-to-action for sign-up
+- **FR1.6**: Minimal trust indicators and social proof
+- **FR1.7**: Responsive design optimized for all device sizes
 
 ### FR2: User Authentication
 - **FR2.1**: Google OAuth sign-in integration (existing Better Auth system)
@@ -36,25 +37,22 @@
 - **FR2.4**: Sign-out functionality
 - **FR2.5**: Session persistence across browser sessions
 
-### FR3: Dashboard & Generation Interface
-- **FR3.1**: Personalized welcome message with user information
-- **FR3.2**: File upload component with drag-and-drop functionality
-- **FR3.3**: File type and size validation (images only)
-- **FR3.4**: Style preference selection for plushie conversion
-- **FR3.5**: Full processing UI with progress indicators:
-  - Upload progress
-  - AI processing status
-  - Generation completion
-- **FR3.6**: Before/after image comparison display
-- **FR3.7**: Download functionality for generated images
+### FR3: Studio Workspace & Generation Interface
+- **FR3.1**: Professional studio layout with left tools panel, center canvas, right properties panel
+- **FR3.2**: Drag-and-drop file upload zone integrated into studio interface
+- **FR3.3**: File type and size validation with clean error handling
+- **FR3.4**: Style selector with clean preview cards in right panel
+- **FR3.5**: Streamlined processing indicators embedded in studio workflow
+- **FR3.6**: Before/after comparison displayed in center canvas with interactive slider
+- **FR3.7**: Quick download options from floating action buttons
 
-### FR4: Personal Gallery
-- **FR4.1**: Grid layout displaying all user-generated plushies
-- **FR4.2**: Mock data with example conversions for demonstration
-- **FR4.3**: Image preview modal with zoom capability
-- **FR4.4**: Individual image actions (download, delete)
-- **FR4.5**: Search and filter functionality
-- **FR4.6**: Pagination for large galleries
+### FR4: Integrated Gallery Within Studio
+- **FR4.1**: Gallery panel integrated into right studio panel for easy access
+- **FR4.2**: Grid layout with clean preview cards showing all user generations
+- **FR4.3**: Quick preview modal with zoom functionality from gallery
+- **FR4.4**: Quick actions (download, favorite, regenerate) from gallery
+- **FR4.5**: Simple search and filter within gallery panel
+- **FR4.6**: Efficient pagination or virtual scrolling for large collections
 
 ### FR5: Documentation & Legal
 - **FR5.1**: Usage guide with step-by-step instructions
@@ -63,13 +61,13 @@
 - **FR5.4**: Terms of Service outlining user rights and limitations
 - **FR5.5**: Contact information and support channels
 
-### FR6: UI/UX Features
-- **FR6.1**: Dark/light mode toggle (existing)
-- **FR6.2**: Loading states and skeleton screens
-- **FR6.3**: Error handling with user-friendly messages
-- **FR6.4**: Success celebrations for completed conversions
-- **FR6.5**: Responsive navigation menu
-- **FR6.6**: Accessibility compliance (WCAG 2.1 AA)
+### FR6: Minimal UI/UX Features
+- **FR6.1**: Dark/light mode toggle with minimal theme switching
+- **FR6.2**: Clean loading states with subtle animations
+- **FR6.3**: Simple, clear error messages with actionable solutions
+- **FR6.4**: Subtle completion feedback for successful operations
+- **FR6.5**: Clean, responsive navigation with minimal elements
+- **FR6.6**: Accessibility compliance (WCAG 2.1 AA) with proper focus management
 
 ## 📏 Non-Functional Requirements
 
@@ -86,12 +84,12 @@
 - **NFR2.4**: Touch-friendly interface elements
 - **NFR2.5**: Multi-language support ready (future enhancement)
 
-### NFR3: Design System
-- **NFR3.1**: Minimalist clean design aesthetic
-- **NFR3.2**: Consistent use of shadcn/ui components
-- **NFR3.3**: Cohesive color scheme with proper contrast ratios
-- **NFR3.4**: Typography hierarchy for readability
-- **NFR3.5**: Proper spacing and layout guidelines
+### NFR3: Minimalist Design System
+- **NFR3.1**: Clean, minimal aesthetic with neutral color palette (gray/white/black)
+- **NFR3.2**: Consistent use of shadcn/ui components customized for minimal design
+- **NFR3.3**: Neutral color scheme with subtle accent colors and excellent contrast ratios
+- **NFR3.4**: Clear typography hierarchy using Inter font family
+- **NFR3.5**: Consistent spacing and professional layout guidelines
 
 ### NFR4: Security & Privacy
 - **NFR4.1**: Secure file upload validation

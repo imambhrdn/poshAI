@@ -3,6 +3,7 @@
 import React, { useState, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
   DialogContent,
@@ -29,7 +30,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Checkbox } from '@/components/ui/checkbox';
+import { Checkbox as UICheckbox } from '@/components/ui/checkbox';
 import {
   Trash2,
   Download,
@@ -49,12 +50,12 @@ import {
 import { PlushieGeneration, GenerationStatus, PlushieStyle } from '@/types/plushie';
 
 // First, let me add the checkbox component if it doesn't exist
-interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface LocalCheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> {
   checked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
 }
 
-const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
+const LocalCheckbox = React.forwardRef<HTMLInputElement, LocalCheckboxProps>(
   ({ checked, onCheckedChange, ...props }, ref) => {
     return (
       <input
@@ -68,7 +69,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     );
   }
 );
-Checkbox.displayName = "Checkbox";
+LocalCheckbox.displayName = "LocalCheckbox";
 
 interface GalleryManagementProps {
   generations: PlushieGeneration[];
@@ -244,7 +245,7 @@ export function GalleryManagement({
                 checked={isAllSelected}
                 onCheckedChange={handleSelectAll}
                 ref={(input) => {
-                  if (input) {
+                  if (input && 'indeterminate' in input) {
                     input.indeterminate = isSomeSelected;
                   }
                 }}
@@ -417,7 +418,7 @@ export function GalleryManagement({
 }
 
 // Export additional utility components for gallery management
-export { Checkbox };
+export { Checkbox as LocalCheckbox };
 
 // Batch operations helper component
 interface BatchOperationsProps {

@@ -66,7 +66,7 @@ export function useDevice() {
 
 // Touch gesture hook
 export function useTouchGestures(
-  elementRef: React.RefObject<HTMLElement>,
+  elementRef: React.RefObject<HTMLDivElement>,
   options: {
     onSwipeLeft?: () => void;
     onSwipeRight?: () => void;
@@ -355,7 +355,7 @@ export function useBatteryStatus() {
     };
 
     if ('getBattery' in navigator) {
-      navigator.getBattery().then((battery: any) => {
+      (navigator as any).getBattery().then((battery: any) => {
         updateBatteryStatus(battery);
 
         battery.addEventListener('levelchange', () => updateBatteryStatus(battery));
@@ -392,7 +392,7 @@ export function useMobileScroll(options: {
 
     // iOS momentum scrolling
     if (momentum && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-      body.style.webkitOverflowScrolling = 'touch';
+      (body.style as any).webkitOverflowScrolling = 'touch';
     }
 
     // Android bounce scrolling

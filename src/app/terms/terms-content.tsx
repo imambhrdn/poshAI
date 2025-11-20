@@ -40,7 +40,7 @@ export function TermsOfServiceContent() {
         </div>
 
         <p className="text-lg text-muted-foreground">
-          These terms govern your use of PoshAI's AI-powered plushie generation service.
+          These terms govern your use of PoshAI&apos;s AI-powered plushie generation service.
         </p>
 
         <div className="text-sm text-muted-foreground">
@@ -56,7 +56,7 @@ export function TermsOfServiceContent() {
             <div>
               <h3 className="font-semibold text-yellow-800 mb-2">Important Notice</h3>
               <p className="text-yellow-700">
-                By creating an account and using PoshAI, you agree to these terms. If you don't agree,
+                By creating an account and using PoshAI, you agree to these terms. If you don&apos;t agree,
                 please do not use our service. These terms create a legally binding agreement between
                 you and PoshAI Inc.
               </p>
@@ -154,7 +154,7 @@ export function TermsOfServiceContent() {
             <li>Contains explicit, offensive, or harmful content</li>
             <li>Depicts violence, hate speech, or discrimination</li>
             <li>Includes personal information of others without consent</li>
-            <li>Contains watermarks or copyrighted material you don't own</li>
+            <li>Contains watermarks or copyrighted material you don&apos;t own</li>
           </ul>
 
           <h3>Prohibited Activities</h3>
@@ -272,8 +272,8 @@ export function TermsOfServiceContent() {
           <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
             <h3 className="font-semibold text-orange-800 mb-2">Important Limitations:</h3>
             <ul className="text-orange-700 space-y-1">
-              <li>• Service provided "as-is" without warranties</li>
-              <li>• We're not liable for lost profits or data</li>
+              <li>• Service provided &quot;as-is&quot; without warranties</li>
+              <li>• We&apos;re not liable for lost profits or data</li>
               <li>• Maximum liability limited to subscription fees</li>
               <li>• No liability for third-party service disruptions</li>
               <li>• User assumes all generation-related risks</li>

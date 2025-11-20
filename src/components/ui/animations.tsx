@@ -8,7 +8,7 @@ interface FadeInProps {
   delay?: number;
   duration?: number;
   className?: string;
-  as?: keyof React.React.JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
 }
 
 export function FadeIn({

@@ -273,7 +273,7 @@ export function GalleryGrid({
           <div className="flex gap-2">
             {searchQuery && (
               <Badge variant="secondary" className="text-xs">
-                Search: "{searchQuery}"
+                Search: &quot;{searchQuery}&quot;
               </Badge>
             )}
             {filter.status?.map((status) => (

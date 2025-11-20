@@ -55,12 +55,12 @@ function validateEnv() {
   } catch (error) {
     if (error instanceof z.ZodError) {
       const missingVars = error.issues
-        .filter(err => err.code === 'invalid_string')
+        .filter(err => err.code === z.ZodIssueCode.invalid_string)
         .map(err => err.path.join('.'))
         .join(', ');
 
       const invalidVars = error.issues
-        .filter(err => err.code !== 'invalid_string')
+        .filter(err => err.code !== z.ZodIssueCode.invalid_string)
         .map(err => `${err.path.join('.')}: ${err.message}`)
         .join(', ');
 

@@ -127,9 +127,9 @@ export function ResponsiveFlex({
   gap = 4,
   className = '',
 }: FlexProps) {
-  const flexStyle = {
+  const flexStyle: React.CSSProperties = {
     display: 'flex',
-    flexDirection: direction,
+    flexDirection: direction === 'col' ? 'column' : direction as React.CSSProperties['flexDirection'],
     flexWrap: wrap,
     justifyContent: justify === 'start' ? 'flex-start' :
                      justify === 'end' ? 'flex-end' :

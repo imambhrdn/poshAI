@@ -19,7 +19,8 @@ export function useWebVitals() {
           setMetrics(prev => ({ ...prev, lcp: entry.startTime }));
         }
         if (entry.entryType === 'first-input') {
-          setMetrics(prev => ({ ...prev, fid: entry.processingStart - entry.startTime }));
+          const firstInputEntry = entry as any;
+          setMetrics(prev => ({ ...prev, fid: firstInputEntry.processingStart - firstInputEntry.startTime }));
         }
         if (entry.entryType === 'layout-shift') {
           if (!(entry as any).hadRecentInput) {
@@ -40,7 +41,7 @@ export function useWebVitals() {
 // Performance monitoring for component renders
 export function useRenderTime(componentName: string) {
   const renderCount = useRef(0);
-  const renderStart = useRef<number>(Date.now());
+  const renderStart = useRef<number>(() => Date.now());
 
   useEffect(() => {
     renderCount.current += 1;
@@ -207,7 +208,7 @@ export function useLoadTime() {
 export function useFPS() {
   const [fps, setFps] = useState(0);
   const frameCount = useRef(0);
-  const lastTime = useRef(performance.now());
+  const lastTime = useRef(() => performance.now());
 
   useEffect(() => {
     let animationId: number;
