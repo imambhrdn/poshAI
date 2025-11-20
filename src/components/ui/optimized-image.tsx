@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 interface OptimizedImageProps {
@@ -16,6 +17,8 @@ interface OptimizedImageProps {
   onLoad?: () => void;
   onError?: () => void;
   lazy?: boolean;
+  quality?: number;
+  fill?: boolean;
 }
 
 export function OptimizedImage({
@@ -31,12 +34,13 @@ export function OptimizedImage({
   onLoad,
   onError,
   lazy = true,
-  ...props
+  quality = 75,
+  fill = false,
 }: OptimizedImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isError, setIsError] = useState(false);
-  const [imageSrc, setImageSrc] = useState(
-    placeholder === 'blur' && blurDataURL ? blurDataURL : undefined
+  const [imageSrc, setImageSrc] = useState<string>(
+    placeholder === 'blur' && blurDataURL ? blurDataURL : ''
   );
   const imgRef = useRef<HTMLImageElement>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -126,15 +130,18 @@ export function OptimizedImage({
         />
       )}
 
-      <img
-        ref={imgRef}
-        src={imageSrc}
+      <Image
+        ref={imgRef as any}
+        src={imageSrc || src}
         alt={alt}
-        width={width}
-        height={height}
+        width={fill ? undefined : (width || 400)}
+        height={fill ? undefined : (height || 300)}
         sizes={responsiveSizes}
-        loading={lazy && !priority ? 'lazy' : 'eager'}
-        decoding="async"
+        priority={priority}
+        placeholder={placeholder}
+        blurDataURL={blurDataURL}
+        quality={quality}
+        fill={fill}
         onLoad={handleLoad}
         onError={handleError}
         className={cn(
@@ -142,7 +149,6 @@ export function OptimizedImage({
           isLoaded ? 'opacity-100' : 'opacity-0',
           className
         )}
-        {...props}
       />
 
       {/* Low quality image placeholder (LQIP) */}

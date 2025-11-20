@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Heart, Mail, Twitter, Instagram, Github } from "lucide-react";
 

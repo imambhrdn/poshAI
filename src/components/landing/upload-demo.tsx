@@ -303,12 +303,12 @@ export function UploadDemo() {
 
           {/* Demo disclaimer */}
           <div className="text-center text-sm text-muted-foreground space-y-2">
-            <p>
+            <div>
               <Badge variant="secondary" className="gap-1">
                 <Info className="w-3 h-3" />
                 Demo Mode
               </Badge>
-            </p>
+            </div>
             <p>This is a simulated demonstration. In the live version, actual AI processing will generate your custom plushie design.</p>
           </div>
         </div>

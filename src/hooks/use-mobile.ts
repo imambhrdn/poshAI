@@ -397,7 +397,7 @@ export function useMobileScroll(options: {
 
     // Android bounce scrolling
     if (!bounce) {
-      body.style overscrollBehavior = 'none';
+      body.style.overscrollBehavior = 'none';
     }
 
     return () => {

@@ -8,7 +8,7 @@ interface FadeInProps {
   delay?: number;
   duration?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.React.JSX.IntrinsicElements;
 }
 
 export function FadeIn({
@@ -54,7 +54,7 @@ export function FadeIn({
     Component,
     {
       ref,
-      style,
+      style: style as React.CSSProperties,
       className,
     },
     children
@@ -67,7 +67,7 @@ interface SlideInProps {
   delay?: number;
   duration?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: string;
 }
 
 export function SlideIn({
@@ -131,7 +131,7 @@ export function SlideIn({
     Component,
     {
       ref,
-      style,
+      style: style as React.CSSProperties,
       className,
     },
     children
@@ -143,7 +143,7 @@ interface ScaleInProps {
   delay?: number;
   duration?: number;
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: string;
 }
 
 export function ScaleIn({
@@ -189,7 +189,7 @@ export function ScaleIn({
     Component,
     {
       ref,
-      style,
+      style: style as React.CSSProperties,
       className,
     },
     children
@@ -201,7 +201,7 @@ interface StaggerProps {
   staggerDelay?: number;
   animation?: 'fade' | 'slide' | 'scale';
   className?: string;
-  as?: keyof JSX.IntrinsicElements;
+  as?: string;
 }
 
 export function Stagger({

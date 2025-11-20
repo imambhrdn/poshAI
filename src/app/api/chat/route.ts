@@ -1,7 +1,15 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { streamText, UIMessage, convertToModelMessages } from "ai";
+import { NextRequest } from "next/server";
+import { rateLimitMiddleware } from "@/lib/rate-limit-middleware";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
+  // Apply rate limiting for chat API
+  const rateLimitResult = await rateLimitMiddleware(req, 'api');
+  if (!rateLimitResult.success && rateLimitResult.response) {
+    return rateLimitResult.response;
+  }
+
   const { messages }: { messages: UIMessage[] } = await req.json();
 
   // Initialize OpenRouter with API key from environment

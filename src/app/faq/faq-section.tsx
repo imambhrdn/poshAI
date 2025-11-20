@@ -49,12 +49,7 @@ interface FAQCategory {
   itemCount: number;
 }
 
-export function FAQSection() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
-
-  const categories: FAQCategory[] = [
+const categories: FAQCategory[] = [
     {
       id: 'getting-started',
       name: 'Getting Started',
@@ -97,7 +92,7 @@ export function FAQSection() {
     }
   ];
 
-  const faqItems: FAQItem[] = [
+const faqItems: FAQItem[] = [
     // Getting Started
     {
       id: 'what-is-posh-ai',
@@ -243,6 +238,11 @@ export function FAQSection() {
     }
   ];
 
+export function FAQSection() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
+
   const filteredFAQs = useMemo(() => {
     let filtered = faqItems;
 
@@ -262,7 +262,7 @@ export function FAQSection() {
     }
 
     return filtered;
-  }, [faqItems, selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery]); // faqItems is defined outside component, not needed as dependency
 
   const handleFeedback = (itemId: string, helpful: boolean) => {
     // In a real app, this would send feedback to the server
@@ -321,7 +321,7 @@ export function FAQSection() {
         </div>
         {searchQuery && (
           <p className="text-sm text-muted-foreground mt-2 text-center">
-            Found {filteredFAQs.length} results for "{searchQuery}"
+            Found {filteredFAQs.length} results for &quot;{searchQuery}&quot;
           </p>
         )}
       </div>
@@ -391,10 +391,10 @@ export function FAQSection() {
                     <Badge variant="secondary" className="text-xs">
                       {categories.find(c => c.id === faq.category)?.name}
                     </Badge>
-                    {faq.helpful > 0 && (
+                    {(faq.helpful || 0) > 0 && (
                       <Badge variant="outline" className="text-xs">
                         <ThumbsUp className="h-3 w-3 mr-1" />
-                        {faq.helpful}
+                        {faq.helpful || 0}
                       </Badge>
                     )}
                   </div>
@@ -448,10 +448,10 @@ export function FAQSection() {
                     <span className="font-semibold">{faq.question}</span>
                     <div className="flex items-center space-x-2 flex-shrink-0">
                       {faq.featured && <Star className="h-4 w-4 text-yellow-500" />}
-                      {faq.helpful > 0 && (
+                      {(faq.helpful || 0) > 0 && (
                         <Badge variant="outline" className="text-xs">
                           <ThumbsUp className="h-3 w-3 mr-1" />
-                          {faq.helpful}
+                          {faq.helpful || 0}
                         </Badge>
                       )}
                     </div>
@@ -511,7 +511,7 @@ export function FAQSection() {
           <MessageCircle className="h-12 w-12 text-primary mx-auto mb-4" />
           <h3 className="text-xl font-semibold mb-2">Still need help?</h3>
           <p className="text-muted-foreground mb-6">
-            Can't find the answer you're looking for? Our support team is here to help!
+            Can&apos;t find the answer you&apos;re looking for? Our support team is here to help!
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild>

@@ -152,7 +152,7 @@ export function ContactPageContent() {
           </div>
           <h1 className="text-3xl font-bold mb-4">Message Sent!</h1>
           <p className="text-muted-foreground mb-6">
-            Thank you for contacting us. We've received your message and will get back to you within 24 hours.
+            Thank you for contacting us. We&apos;ve received your message and will get back to you within 24 hours.
           </p>
           <Button asChild>
             <Link href="/">Return to Home</Link>
@@ -227,7 +227,7 @@ export function ContactPageContent() {
             <CardHeader>
               <CardTitle>Send us a Message</CardTitle>
               <CardDescription>
-                Fill out the form below and we'll get back to you as soon as possible.
+                Fill out the form below and we&apos;ll get back to you as soon as possible.
               </CardDescription>
             </CardHeader>
             <CardContent>

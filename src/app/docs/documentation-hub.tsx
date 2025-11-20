@@ -50,11 +50,8 @@ interface DocArticle {
   featured?: boolean;
 }
 
-export function DocumentationHub() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-
-  const docSections: DocSection[] = [
+// Move docSections outside component to prevent re-creation on every render
+const docSections: DocSection[] = [
     {
       id: 'getting-started',
       title: 'Getting Started',
@@ -267,6 +264,10 @@ export function DocumentationHub() {
     }
   ];
 
+export function DocumentationHub() {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
   const allArticles = useMemo(() => {
     return docSections.flatMap(section => section.articles.map(article => ({
       ...article,
@@ -274,7 +275,7 @@ export function DocumentationHub() {
       sectionId: section.id,
       sectionCategory: section.category
     })));
-  }, [docSections]);
+  }, []); // docSections is defined outside component, not needed as dependency
 
   const filteredSections = useMemo(() => {
     if (selectedCategory === 'all' && !searchQuery) {
@@ -294,7 +295,7 @@ export function DocumentationHub() {
         return matchesSearch && matchesCategory;
       })
     })).filter(section => section.articles.length > 0);
-  }, [docSections, selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery]); // docSections is defined outside component, not needed as dependency
 
   const featuredArticles = useMemo(() => {
     return allArticles.filter(article => article.featured);

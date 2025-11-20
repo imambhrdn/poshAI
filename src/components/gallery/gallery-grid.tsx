@@ -93,8 +93,8 @@ export function GalleryGrid({
     // Sort
     if (filter.sortBy) {
       filtered.sort((a, b) => {
-        let aValue: any = a[filter.sortBy!];
-        let bValue: any = b[filter.sortBy!];
+        let aValue: any = filter.sortBy === 'fileSize' ? a.metadata.fileSize : a[filter.sortBy!];
+        let bValue: any = filter.sortBy === 'fileSize' ? b.metadata.fileSize : b[filter.sortBy!];
 
         if (aValue instanceof Date) aValue = aValue.getTime();
         if (bValue instanceof Date) bValue = bValue.getTime();
