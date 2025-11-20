@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, boolean, integer, jsonb, index } from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
   id: text("id").primaryKey(),
@@ -59,3 +59,36 @@ export const verification = pgTable("verification", {
     .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
 });
+
+export const plushieGeneration = pgTable("plushie_generation", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  originalImageUrl: text("original_image_url").notNull(),
+  plushieImageUrl: text("plushie_image_url"),
+  status: text("status", { enum: ['uploading', 'processing', 'generating', 'completed', 'failed', 'cancelled'] })
+    .notNull()
+    .default('uploading'),
+  style: text("style", { enum: ['cute-anime', 'realistic', 'cartoon', 'chibi', 'minimalist', 'artistic'] })
+    .notNull()
+    .default('cute-anime'),
+  settings: jsonb("settings").notNull(),
+  metadata: jsonb("metadata").notNull(),
+  fileSize: integer("file_size").notNull(), // in bytes
+  originalFileName: text("original_file_name").notNull(),
+  dimensions: jsonb("dimensions").notNull(), // { width: number, height: number }
+  processingTime: integer("processing_time"), // in seconds
+  generationId: text("generation_id").notNull().unique(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => /* @__PURE__ */ new Date())
+    .notNull(),
+  completedAt: timestamp("completed_at"),
+}, (table) => ({
+  userIdIdx: index("plushie_generation_user_id_idx").on(table.userId),
+  statusIdx: index("plushie_generation_status_idx").on(table.status),
+  createdAtIdx: index("plushie_generation_created_at_idx").on(table.createdAt),
+  generationIdIdx: index("plushie_generation_generation_id_idx").on(table.generationId),
+}));

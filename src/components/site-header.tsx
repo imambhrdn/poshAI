@@ -1,28 +1,70 @@
 import Link from "next/link";
 import { UserProfile } from "@/components/auth/user-profile";
 import { ModeToggle } from "./ui/mode-toggle";
-import { Bot } from "lucide-react";
+import { Button } from "./ui/button";
+import { Heart } from "lucide-react";
 
 export function SiteHeader() {
   return (
-    <header className="border-b">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold">
+    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+      <div className="container mx-auto px-6">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors"
+            className="flex items-center gap-3 hover:opacity-80 transition-opacity"
           >
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary/10">
-              <Bot className="h-5 w-5" />
+            <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary text-primary-foreground">
+              <Heart className="h-4 w-4 fill-current" />
             </div>
-            <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
-              Starter Kit
+            <span className="text-lg font-semibold tracking-tight">
+              PoshAI
             </span>
           </Link>
-        </h1>
-        <div className="flex items-center gap-4">
-          <UserProfile />
-          <ModeToggle />
+
+          {/* Navigation - Desktop */}
+          <nav className="hidden md:flex items-center gap-8">
+            <Link
+              href="/#features"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Features
+            </Link>
+            <Link
+              href="/docs"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Docs
+            </Link>
+            <Link
+              href="/faq"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              FAQ
+            </Link>
+            <Link
+              href="/contact"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Contact
+            </Link>
+          </nav>
+
+          {/* Right side actions */}
+          <div className="flex items-center gap-3">
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="hidden sm:flex"
+            >
+              <Link href="/dashboard">
+                Studio
+              </Link>
+            </Button>
+            <UserProfile />
+            <ModeToggle />
+          </div>
         </div>
       </div>
     </header>

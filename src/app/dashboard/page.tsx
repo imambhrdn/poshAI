@@ -1,79 +1,52 @@
 "use client";
 
 import { useSession } from "@/lib/auth-client";
-import { UserProfile } from "@/components/auth/user-profile";
-import { Button } from "@/components/ui/button";
+import { DashboardWorkspace } from "@/components/dashboard/dashboard-workspace";
 import { Lock } from "lucide-react";
-import { useDiagnostics } from "@/hooks/use-diagnostics";
-import Link from "next/link";
+import { UserProfile } from "@/components/auth/user-profile";
 
 export default function DashboardPage() {
   const { data: session, isPending } = useSession();
-  const { isAiReady, loading: diagnosticsLoading } = useDiagnostics();
+
+  // Mock user stats - in a real app, this would come from an API
+  const mockUserStats = {
+    totalGenerations: 24,
+    thisMonthGenerations: 8,
+    storageUsed: 156 * 1024 * 1024, // 156MB
+    storageLimit: 1024 * 1024 * 1024, // 1GB
+  };
 
   if (isPending) {
     return (
-      <div className="flex justify-center items-center h-screen">
-        Loading...
+      <div className="flex justify-center items-center min-h-screen">
+        <div className="flex items-center space-x-2">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <span>Loading...</span>
+        </div>
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="mb-8">
-            <Lock className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-            <h1 className="text-2xl font-bold mb-2">Protected Page</h1>
-            <p className="text-muted-foreground mb-6">
-              You need to sign in to access the dashboard
-            </p>
+      <div className="min-h-screen flex items-center justify-center bg-muted/30">
+        <div className="container mx-auto px-4 py-12">
+          <div className="max-w-md mx-auto text-center space-y-6">
+            <div className="w-20 h-20 mx-auto rounded-full bg-muted flex items-center justify-center">
+              <Lock className="w-10 h-10 text-muted-foreground" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold mb-2">Dashboard Access Required</h1>
+              <p className="text-muted-foreground mb-6">
+                Please sign in to access your PoshAI dashboard and manage your plushie generations.
+              </p>
+            </div>
+            <UserProfile />
           </div>
-          <UserProfile />
         </div>
       </div>
     );
   }
 
-  return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 border border-border rounded-lg">
-          <h2 className="text-xl font-semibold mb-2">AI Chat</h2>
-          <p className="text-muted-foreground mb-4">
-            Start a conversation with AI using the Vercel AI SDK
-          </p>
-          {(diagnosticsLoading || !isAiReady) ? (
-            <Button disabled={true}>
-              Go to Chat
-            </Button>
-          ) : (
-            <Button asChild>
-              <Link href="/chat">Go to Chat</Link>
-            </Button>
-          )}
-        </div>
-
-        <div className="p-6 border border-border rounded-lg">
-          <h2 className="text-xl font-semibold mb-2">Profile</h2>
-          <p className="text-muted-foreground mb-4">
-            Manage your account settings and preferences
-          </p>
-          <div className="space-y-2">
-            <p>
-              <strong>Name:</strong> {session.user.name}
-            </p>
-            <p>
-              <strong>Email:</strong> {session.user.email}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  return <DashboardWorkspace userStats={mockUserStats} />;
 }
